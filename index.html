@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>游戏展示</title>
+    <title>爱小王好物 · 游戏精选</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet" />
@@ -198,12 +198,140 @@
       }
       .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+      /* ---------- Splash entrance ---------- */
+      .splash {
+        position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+        overflow: hidden; color: #fff; cursor: pointer; text-align: center;
+        background: radial-gradient(120% 90% at 50% 0%, #2a1060 0%, #12082e 48%, #07051a 100%);
+        transition: transform .68s cubic-bezier(.76, 0, .24, 1);
+      }
+      .splash.gone { transform: translateY(-100%); pointer-events: none; }
+      .splash::before {
+        content: ""; position: absolute; inset: 0;
+        background:
+          linear-gradient(rgba(167, 139, 250, .07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(167, 139, 250, .07) 1px, transparent 1px);
+        background-size: 44px 44px;
+        -webkit-mask-image: radial-gradient(70% 60% at 50% 45%, #000 30%, transparent 100%);
+        mask-image: radial-gradient(70% 60% at 50% 45%, #000 30%, transparent 100%);
+      }
+      .splash-orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; }
+      .splash-orb.a { width: 340px; height: 340px; background: #7c3aed; top: -90px; left: -70px; animation: orbDrift 5s ease-in-out infinite alternate; }
+      .splash-orb.b { width: 300px; height: 300px; background: #db2777; bottom: -110px; right: -60px; animation: orbDrift 6s ease-in-out infinite alternate-reverse; }
+      @keyframes orbDrift { from { transform: translate(0, 0) scale(1); } to { transform: translate(46px, 34px) scale(1.14); } }
+      .splash-ring {
+        position: absolute; left: 50%; top: 50%; width: min(82vw, 470px); aspect-ratio: 1;
+        translate: -50% -54%; border-radius: 50%;
+        background: conic-gradient(from 0deg, transparent 0 68%, rgba(167, 139, 250, .55) 82%, rgba(244, 114, 182, .95) 96%, transparent 100%);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+        mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+        animation: ringSpin 3.4s linear infinite;
+      }
+      .splash-ring.r2 { width: min(66vw, 380px); opacity: .5; animation-duration: 5.2s; animation-direction: reverse; }
+      @keyframes ringSpin { to { rotate: 360deg; } }
+      #splash-particles { position: absolute; inset: 0; overflow: hidden; }
+      .particle {
+        position: absolute; bottom: -12px; border-radius: 50%; background: #fff; opacity: 0;
+        box-shadow: 0 0 8px currentColor; animation: rise linear infinite;
+      }
+      @keyframes rise {
+        0% { transform: translate(0, 0); opacity: 0; }
+        12% { opacity: .95; }
+        85% { opacity: .7; }
+        100% { transform: translate(var(--sway, 0px), -104vh); opacity: 0; }
+      }
+      .splash-inner { position: relative; z-index: 2; padding: 24px; }
+      .splash-badge {
+        width: 78px; height: 78px; margin: 0 auto 22px; border-radius: 23px; display: grid; place-items: center;
+        background: linear-gradient(135deg, #7c3aed, #db2777);
+        box-shadow: 0 18px 46px rgba(219, 39, 119, .45), inset 0 1px 0 rgba(255, 255, 255, .35);
+        animation: badgePop .75s cubic-bezier(.22, 1.4, .36, 1) both, badgeFloat 2.6s ease-in-out .8s infinite;
+      }
+      .splash-badge svg { width: 44px; height: 44px; }
+      @keyframes badgePop { from { opacity: 0; transform: scale(.4) rotate(-14deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+      @keyframes badgeFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+      .splash-id {
+        display: inline-block; padding: 5px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+        letter-spacing: .28em; text-indent: .28em; color: #ddd6fe;
+        border: 1px solid rgba(196, 181, 253, .45); background: rgba(124, 58, 237, .18);
+        animation: fadeUp .6s ease .3s both;
+      }
+      .splash-name {
+        font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif; font-weight: 400;
+        font-size: clamp(46px, 12vw, 72px); line-height: 1.15; margin: 16px 0 10px; letter-spacing: .06em;
+        background: linear-gradient(110deg, #fff 18%, #c4b5fd 38%, #f9a8d4 52%, #fff 68%);
+        background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+        animation: nameIn .85s cubic-bezier(.22, 1, .36, 1) .18s both, shineText 1.9s ease .35s both;
+      }
+      @keyframes nameIn { from { opacity: 0; transform: translateY(26px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+      @keyframes shineText { from { background-position: 115% 0; } to { background-position: -15% 0; } }
+      .splash-sub {
+        margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .42em; text-indent: .42em; color: #c7c9e8;
+        animation: fadeUp .6s ease .58s both;
+      }
+      .splash-bar {
+        width: 186px; height: 3px; margin: 30px auto 0; border-radius: 999px;
+        background: rgba(255, 255, 255, .16); overflow: hidden; animation: fadeUp .5s ease .5s both;
+      }
+      .splash-bar i {
+        display: block; height: 100%; border-radius: 999px; transform-origin: left;
+        background: linear-gradient(90deg, #7c3aed, #db2777, #f59e0b);
+        animation: barFill 1.15s cubic-bezier(.65, 0, .35, 1) .3s both;
+      }
+      @keyframes barFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      .splash-skip { margin: 20px 0 0; font-size: 12px; color: rgba(255, 255, 255, .42); animation: fadeUp .6s ease 1s both; }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+      /* ---------- Page entrance (after splash lifts) ---------- */
+      body.entered .topbar { animation: fadeUp .7s cubic-bezier(.22, 1, .36, 1) .05s both; }
+      body.entered .toolbar-inner { animation: fadeUp .7s cubic-bezier(.22, 1, .36, 1) .16s both; }
+      body.entered .section-head { animation: fadeUp .7s cubic-bezier(.22, 1, .36, 1) .26s both; }
+      body.entered .card { animation: cardIn .65s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(.3s + var(--i, 0) * 70ms); }
+      body.entered .how { animation: fadeUp .7s ease .55s both; }
+      body.settled .topbar, body.settled .toolbar-inner, body.settled .section-head,
+      body.settled .card, body.settled .how { animation: none; }
+      @keyframes cardIn { from { opacity: 0; transform: translateY(30px) scale(.97); } to { opacity: 1; transform: none; } }
+
+      /* ---------- Shop pill / card & modal polish ---------- */
+      .topbar-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+      .shop-pill {
+        display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 999px;
+        background: linear-gradient(90deg, #7c3aed, #db2777); color: #fff; text-decoration: none;
+        font-size: 13.5px; font-weight: 900; white-space: nowrap;
+        box-shadow: 0 8px 22px rgba(219, 39, 119, .32); transition: transform .18s ease, box-shadow .18s ease;
+      }
+      .shop-pill:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(219, 39, 119, .42); }
+      .shop-pill svg { width: 16px; height: 16px; }
+      .card-cover { overflow: hidden; }
+      .card-cover img { transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
+      .card:hover .card-cover img { transform: scale(1.07); }
+      .card-cover::after {
+        content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .34) 50%, transparent 68%);
+        transform: translateX(-120%); transition: transform .7s ease;
+      }
+      .card:hover .card-cover::after { transform: translateX(120%); }
+      .card .tag, .card .fav-btn { z-index: 2; }
+      .modal-back.open .modal { animation: modalIn .42s cubic-bezier(.22, 1, .36, 1) both; }
+      @keyframes modalIn { from { opacity: 0; transform: translateY(44px) scale(.98); } to { opacity: 1; transform: none; } }
+      .btn-copy { position: relative; overflow: hidden; transition: transform .18s ease, box-shadow .18s ease; box-shadow: 0 10px 26px rgba(219, 39, 119, .3); }
+      .btn-copy:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(219, 39, 119, .4); }
+      .btn-copy::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .4) 50%, transparent 68%);
+        transform: translateX(-120%); transition: transform .65s ease;
+      }
+      .btn-copy:hover::after { transform: translateX(120%); }
+      .btn-copy:disabled { opacity: .75; cursor: wait; transform: none; }
+      footer a { color: var(--accent-2); font-weight: 900; text-decoration: none; }
+
       @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
       @media (max-width: 600px) {
         .wrap { padding: 0 14px; }
         .topbar { padding-top: 16px; }
         .topbar h1 { font-size: 25px; }
         .count-pill { display: none; }
+        .shop-pill { font-size: 12.5px; padding: 7px 13px; }
         .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
         .card-body { padding: 12px; }
         .card-title h3 { font-size: 15.5px; }
@@ -225,17 +353,83 @@
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .card, .toast { transition: none; }
+        .splash { display: none; }
+        .card, .toast, .splash, .shop-pill, .btn-copy { transition: none; }
+        body.entered .topbar, body.entered .toolbar-inner, body.entered .section-head,
+        body.entered .card, body.entered .how, .modal-back.open .modal { animation: none; }
+        .card:hover .card-cover img { transform: none; }
       }
     </style>
   </head>
   <body>
+    <div class="splash" id="splash" role="presentation" aria-hidden="true">
+      <div class="splash-orb a"></div>
+      <div class="splash-orb b"></div>
+      <div class="splash-ring"></div>
+      <div class="splash-ring r2"></div>
+      <div id="splash-particles"></div>
+      <div class="splash-inner">
+        <div class="splash-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4.5 4.5 0 0 1 4.4 5.6l-.7 2.6a2.4 2.4 0 0 1-4.2 1.1L15.8 16H8.2l-1.7 2.3a2.4 2.4 0 0 1-4.2-1.1l-.7-2.6A4.5 4.5 0 0 1 6 9z"/><path d="M7.5 12v3M6 13.5h3"/><circle cx="15.6" cy="12.2" r=".4" fill="#fff"/><circle cx="17.8" cy="14.2" r=".4" fill="#fff"/></svg>
+        </div>
+        <span class="splash-id">淘宝店铺 ID</span>
+        <div class="splash-name">爱小王好物</div>
+        <p class="splash-sub">游戏精选 · 礼包资源</p>
+        <div class="splash-bar"><i></i></div>
+        <p class="splash-skip">点击任意处跳过</p>
+      </div>
+    </div>
+    <noscript><style>.splash { display: none; }</style></noscript>
+    <script>
+      (function () {
+        var splash = document.getElementById("splash");
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var box = document.getElementById("splash-particles");
+        if (box && !reduce) {
+          for (var i = 0; i < 26; i++) {
+            var p = document.createElement("span");
+            p.className = "particle";
+            var s = (Math.random() * 3 + 1.5).toFixed(1);
+            p.style.width = s + "px";
+            p.style.height = s + "px";
+            p.style.left = (Math.random() * 100) + "%";
+            p.style.animationDuration = (Math.random() * 2.2 + 1.8).toFixed(2) + "s";
+            p.style.animationDelay = (Math.random() * 1.2).toFixed(2) + "s";
+            p.style.setProperty("--sway", ((Math.random() * 60 - 30) | 0) + "px");
+            if (i % 3 === 0) { p.style.background = "#f9a8d4"; p.style.color = "#f9a8d4"; }
+            else if (i % 3 === 1) { p.style.background = "#c4b5fd"; p.style.color = "#c4b5fd"; }
+            box.appendChild(p);
+          }
+        }
+        var done = false;
+        function enter() {
+          if (done) return;
+          done = true;
+          document.body.classList.add("entered");
+          splash.classList.add("gone");
+          setTimeout(function () {
+            if (splash.parentNode) splash.parentNode.removeChild(splash);
+            document.body.classList.add("settled");
+          }, 1600);
+        }
+        splash.addEventListener("click", enter);
+        if (reduce) enter();
+        else setTimeout(enter, 1500);
+      })();
+    </script>
+
     <header class="wrap topbar">
       <div>
         <h1>游戏精选 · <span class="hl">礼包资源</span></h1>
-        <p>挑一款喜欢的，点开就能看礼包内容和价格 · 安卓 / iOS · ¥58 起</p>
+        <p>挑一款喜欢的，点开就能看礼包内容和价格 · 淘宝店铺 ID：爱小王好物 · ¥58 起</p>
       </div>
-      <span class="count-pill"><b>9</b> 款精选游戏</span>
+      <div class="topbar-right">
+        <a class="shop-pill" href="https://shop550489913.taobao.com/shop/view_shop.htm?shop_id=550489913&amp;spm=a21m98.27004841" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H7a1.8 1.8 0 0 1-1.8-1.6L4 7z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+          爱小王好物 · 进店看看
+        </a>
+        <span class="count-pill"><b>9</b> 款精选游戏</span>
+      </div>
     </header>
 
     <div class="toolbar">
@@ -275,19 +469,20 @@
           <div class="step">
             <div class="num">2</div>
             <h3>复制游戏名</h3>
-            <p>点「复制游戏名」按钮，把游戏名字发给我就行。</p>
+            <p>点「复制游戏名，去店铺」按钮，游戏名字会自动复制好。</p>
           </div>
           <div class="step">
             <div class="num">3</div>
-            <h3>确认后交付</h3>
-            <p>我确认库存和交付方式后，把礼包资源发给你。</p>
+            <h3>自动进店确认</h3>
+            <p>页面会自动打开淘宝店铺「爱小王好物」，把复制的游戏名发过去，确认库存和交付就行。</p>
           </div>
         </div>
       </section>
     </main>
 
     <footer>
-      点开任意游戏即可查看礼包内容和价格，复制游戏名发给我确认即可。
+      点开任意游戏即可查看礼包内容和价格，复制游戏名后会自动打开淘宝店铺「爱小王好物」。<br />
+      <a href="https://shop550489913.taobao.com/shop/view_shop.htm?shop_id=550489913&amp;spm=a21m98.27004841" target="_blank" rel="noopener">直接进店看看 →</a>
     </footer>
 
     <div class="modal-back" id="modal-back" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -307,7 +502,7 @@
           </div>
           <div class="modal-foot">
             <div class="price" id="modal-price"></div>
-            <button class="btn-copy" id="modal-copy">复制游戏名，发给我</button>
+            <button class="btn-copy" id="modal-copy">复制游戏名，去店铺</button>
           </div>
         </div>
       </div>
@@ -340,7 +535,9 @@
         { key: "fav", name: "我的收藏" }
       ];
 
+      var SHOP_URL = "https://shop550489913.taobao.com/shop/view_shop.htm?shop_id=550489913&spm=a21m98.27004841";
       var state = { cat: "all", query: "", sort: "hot", favs: {} };
+      var firstRender = true;
       var grid = document.getElementById("grid");
       var chipsEl = document.getElementById("chips");
       var countEl = document.getElementById("result-count");
@@ -393,6 +590,8 @@
       }
 
       function renderGrid() {
+        var stagger = firstRender;
+        firstRender = false;
         var list = visibleGames();
         countEl.textContent = "共 " + list.length + " 款，点卡片看礼包详情";
         if (!list.length) {
@@ -402,8 +601,8 @@
           grid.innerHTML = '<div class="empty">' + msg + "</div>";
           return;
         }
-        grid.innerHTML = list.map(function (g) {
-          return '<article class="card" data-id="' + g.id + '" tabindex="0" role="button" aria-label="查看' + g.name + '详情">' +
+        grid.innerHTML = list.map(function (g, idx) {
+          return '<article class="card" data-id="' + g.id + '"' + (stagger ? ' style="--i:' + idx + '"' : "") + ' tabindex="0" role="button" aria-label="查看' + g.name + '详情">' +
             '<div class="card-cover"><img src="' + g.img + '" alt="' + g.name + '游戏封面" loading="lazy" />' +
             (g.tag ? '<span class="tag ' + g.tagClass + '">' + g.tag + "</span>" : "") +
             '<button class="fav-btn' + (state.favs[g.id] ? " on" : "") + '" data-fav="' + g.id + '" aria-label="收藏' + g.name + '">' + heartSvg() + "</button></div>" +
@@ -469,10 +668,25 @@
       modalBack.addEventListener("click", function (e) { if (e.target === modalBack) closeModal(); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
+      var jumping = false;
       document.getElementById("modal-copy").addEventListener("click", function () {
-        if (!currentGame) return;
+        if (!currentGame || jumping) return;
+        jumping = true;
+        var btn = this;
+        var label = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "正在打开爱小王好物店铺…";
         var text = "我想要《" + currentGame.name + "》(" + currentGame.en + ") 礼包资源，¥" + currentGame.price;
-        function done() { toast("已复制，粘贴发给我就行"); }
+        function done() {
+          toast("已复制游戏名，正在打开爱小王好物店铺…");
+          setTimeout(function () {
+            var win = window.open(SHOP_URL, "_blank");
+            if (!win) window.location.assign(SHOP_URL);
+            jumping = false;
+            btn.disabled = false;
+            btn.textContent = label;
+          }, 650);
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
         } else { fallbackCopy(text); done(); }
