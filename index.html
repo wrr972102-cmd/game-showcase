@@ -198,6 +198,57 @@
       }
       .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+      /* ---------- Jump prompt: contact customer service first ---------- */
+      .jump-back {
+        position: fixed; inset: 0; z-index: 80; background: rgba(8,6,26,.7); backdrop-filter: blur(5px);
+        display: none; align-items: center; justify-content: center; padding: 20px;
+        padding-bottom: calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .jump-back.open { display: flex; }
+      .jump-card {
+        background: var(--surface); color: var(--ink); width: min(440px, 100%);
+        border-radius: 24px; padding: 30px 26px 22px; text-align: center;
+        box-shadow: 0 24px 60px rgba(0,0,0,.4);
+      }
+      .jump-back.open .jump-card { animation: modalIn .42s cubic-bezier(.22, 1, .36, 1) both; }
+      .jump-icon {
+        width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+        margin: 0 auto 16px; color: #fff;
+        background: linear-gradient(140deg, #8b5cf6, #db2777);
+        box-shadow: 0 14px 34px rgba(219, 39, 119, .42);
+      }
+      .jump-icon svg { width: 32px; height: 32px; }
+      .jump-card h3 { margin: 0 0 10px; font-size: 23px; font-weight: 900; }
+      .jump-card .jump-desc { margin: 0 0 16px; color: var(--ink-2); font-size: 15px; line-height: 1.75; text-align: left; }
+      .jump-card .jump-desc b { color: var(--accent-2); }
+      .jump-copied {
+        margin: 0 0 16px; padding: 11px 14px; border-radius: 12px;
+        background: var(--accent-soft); border: 1px dashed var(--accent);
+        color: var(--accent); font-size: 13.5px; font-weight: 700; line-height: 1.65; word-break: break-all;
+      }
+      .jump-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+      .jump-steps span {
+        background: var(--surface-2); border-radius: 12px; padding: 11px 4px;
+        font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.4;
+      }
+      .jump-steps b {
+        display: grid; place-items: center; width: 22px; height: 22px; margin: 0 auto 5px;
+        border-radius: 50%; color: #fff; font-size: 12.5px;
+        background: linear-gradient(135deg, #7c3aed, #db2777);
+      }
+      .jump-steps i { font-style: normal; }
+      .btn-jump {
+        width: 100%; padding: 15px 22px; border: 0; border-radius: 999px; cursor: pointer;
+        background: linear-gradient(90deg, #7c3aed, #db2777); color: #fff;
+        font-weight: 900; font-size: 16px; box-shadow: 0 10px 26px rgba(219, 39, 119, .32);
+        transition: transform .18s ease, box-shadow .18s ease;
+      }
+      .btn-jump:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(219, 39, 119, .42); }
+      .btn-jump-cancel {
+        width: 100%; margin-top: 6px; padding: 10px; border: 0; background: none; cursor: pointer;
+        color: var(--ink-2); font-size: 14px; font-weight: 700;
+      }
+
       /* ---------- Splash entrance: cinematic AAA-style intro ---------- */
       .splash {
         position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
@@ -550,7 +601,7 @@
         .splash { display: none; }
         .card, .toast, .splash, .shop-pill, .btn-copy { transition: none; }
         body.entered .topbar, body.entered .toolbar-inner, body.entered .section-head,
-        body.entered .card, body.entered .how, .modal-back.open .modal { animation: none; }
+        body.entered .card, body.entered .how, .modal-back.open .modal, .jump-back.open .jump-card { animation: none; }
         .card:hover .card-cover img { transform: none; }
       }
     </style>
@@ -777,19 +828,19 @@
           <div class="step">
             <div class="num">2</div>
             <h3>复制游戏名</h3>
-            <p>点「复制游戏名，去店铺」按钮，游戏名字会自动复制好。</p>
+            <p>点「复制游戏名，去联系客服」按钮，游戏名字会自动复制好。</p>
           </div>
           <div class="step">
             <div class="num">3</div>
-            <h3>自动进店确认</h3>
-            <p>页面会自动打开淘宝店铺「爱小王好物」，把复制的游戏名发过去，确认库存和交付就行。</p>
+            <h3>进店直接联系客服</h3>
+            <p>打开淘宝店铺「爱小王好物」后，直接点客服，把复制的游戏名粘贴发过去就行，不用自己在店里搜索。</p>
           </div>
         </div>
       </section>
     </main>
 
     <footer>
-      点开任意游戏即可查看礼包内容和价格，复制游戏名后会自动打开淘宝店铺「爱小王好物」。<br />
+      点开任意游戏即可查看礼包内容和价格，复制游戏名后会打开淘宝店铺「爱小王好物」，进店后直接联系客服，把游戏名发过去就行。<br />
       <a href="https://shop550489913.taobao.com/shop/view_shop.htm?shop_id=550489913&amp;spm=a21m98.27004841" target="_blank" rel="noopener">直接进店看看 →</a>
     </footer>
 
@@ -810,13 +861,31 @@
           </div>
           <div class="modal-foot">
             <div class="price" id="modal-price"></div>
-            <button class="btn-copy" id="modal-copy">复制游戏名，去店铺</button>
+            <button class="btn-copy" id="modal-copy">复制游戏名，去联系客服</button>
           </div>
         </div>
       </div>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
+
+    <div class="jump-back" id="jump-back" role="dialog" aria-modal="true" aria-labelledby="jump-title">
+      <div class="jump-card">
+        <div class="jump-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5z"/><path d="M21 19v2a4 4 0 0 1-4 4h-4"/></svg>
+        </div>
+        <h3 id="jump-title">进店后直接联系客服</h3>
+        <p class="jump-desc" id="jump-desc"></p>
+        <p class="jump-copied" id="jump-copied"></p>
+        <div class="jump-steps" aria-hidden="true">
+          <span><b>1</b>打开店铺</span>
+          <span><b>2</b>点客服</span>
+          <span><b>3</b><i id="jump-step3">粘贴发送</i></span>
+        </div>
+        <button class="btn-jump" id="jump-go">知道了，去店铺联系客服 →</button>
+        <button class="btn-jump-cancel" id="jump-cancel">先不去，返回看看</button>
+      </div>
+    </div>
 
     <script>
       var GAMES = [
@@ -974,27 +1043,70 @@
       }
       document.getElementById("modal-close").addEventListener("click", closeModal);
       modalBack.addEventListener("click", function (e) { if (e.target === modalBack) closeModal(); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        var jb = document.getElementById("jump-back");
+        if (jb && jb.classList.contains("open")) document.getElementById("jump-cancel").click();
+        else closeModal();
+      });
 
+      /* Before jumping to the shop, prompt the visitor to contact
+         customer service directly instead of searching the store. */
       var jumping = false;
-      document.getElementById("modal-copy").addEventListener("click", function () {
+      var copyBtn = document.getElementById("modal-copy");
+      var copyLabel = copyBtn.textContent;
+      var jumpBack = document.getElementById("jump-back");
+      var jumpDesc = document.getElementById("jump-desc");
+      var jumpCopied = document.getElementById("jump-copied");
+      var jumpStep3 = document.getElementById("jump-step3");
+
+      function showJumpPrompt(game, copiedText) {
+        if (game) {
+          jumpDesc.innerHTML = "游戏名已经复制好了。打开店铺后，<b>直接点客服（旺旺）</b>，把复制的内容粘贴发给客服就行，不用自己在店里搜索。";
+          jumpCopied.textContent = "已复制：" + copiedText;
+          jumpCopied.style.display = "";
+          jumpStep3.textContent = "粘贴发送";
+        } else {
+          jumpDesc.innerHTML = "打开店铺后，<b>直接点客服（旺旺）</b>联系我们，告诉客服你想要的游戏名就行，不用自己在店里慢慢找。";
+          jumpCopied.style.display = "none";
+          jumpStep3.textContent = "告诉客服游戏名";
+        }
+        jumpBack.classList.add("open");
+        document.body.style.overflow = "hidden";
+        document.getElementById("jump-go").focus();
+      }
+      function hideJumpPrompt() {
+        jumpBack.classList.remove("open");
+        jumping = false;
+        copyBtn.disabled = false;
+        copyBtn.textContent = copyLabel;
+        if (!modalBack.classList.contains("open")) document.body.style.overflow = "";
+      }
+      document.getElementById("jump-go").addEventListener("click", function () {
+        var win = window.open(SHOP_URL, "_blank");
+        hideJumpPrompt();
+        if (!win) window.location.assign(SHOP_URL);
+      });
+      document.getElementById("jump-cancel").addEventListener("click", hideJumpPrompt);
+      jumpBack.addEventListener("click", function (e) { if (e.target === jumpBack) hideJumpPrompt(); });
+
+      /* Top shop pill and footer link go through the same prompt */
+      var shopLinks = document.querySelectorAll(".shop-pill, footer a");
+      for (var sli = 0; sli < shopLinks.length; sli++) {
+        shopLinks[sli].addEventListener("click", function (e) {
+          e.preventDefault();
+          showJumpPrompt(null, "");
+        });
+      }
+
+      copyBtn.addEventListener("click", function () {
         if (!currentGame || jumping) return;
         jumping = true;
-        var btn = this;
-        var label = btn.textContent;
-        btn.disabled = true;
-        btn.textContent = "正在打开爱小王好物店铺…";
-        var text = "我想要《" + currentGame.name + "》(" + currentGame.en + ") 礼包资源，¥" + currentGame.price;
-        function done() {
-          toast("已复制游戏名，正在打开爱小王好物店铺…");
-          setTimeout(function () {
-            var win = window.open(SHOP_URL, "_blank");
-            if (!win) window.location.assign(SHOP_URL);
-            jumping = false;
-            btn.disabled = false;
-            btn.textContent = label;
-          }, 650);
-        }
+        copyBtn.disabled = true;
+        copyBtn.textContent = "已复制游戏名 ✓";
+        var game = currentGame;
+        var text = "我想要《" + game.name + "》(" + game.en + ") 礼包资源，¥" + game.price;
+        function done() { showJumpPrompt(game, text); }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
         } else { fallbackCopy(text); done(); }
